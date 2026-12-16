@@ -16,7 +16,7 @@ export const wedding = {
       id: 'maameru', title: 'Maameru', icon: 'spark',
       start: '2027-02-26T10:00:00+05:30',
       introduction: 'A Gujarati tradition honoring the bride’s maternal family.',
-      description: 'Join us as Drashti’s maternal family brings gifts and blessings for the wedding.',
+      description: 'Join us as Drashti’s and Jenish\'s maternal family brings gifts and blessings for the wedding.',
     },
     {
       id: 'pithi', title: 'Peethi', icon: 'sun',
@@ -26,6 +26,7 @@ export const wedding = {
     },
     {
       id: 'garba', title: 'Garba Night', icon: 'garba',
+      featuredArtist: 'Rishikesh Gadhvi',
       start: '2027-02-26T19:00:00+05:30', onwards: true,
       introduction: 'Twirl with us under the stars for a night of garba and dandiya.',
       description: 'Join us on the dance floor for garba and dandiya. Whether you know every step or none at all, there’s room for you in the circle.',
