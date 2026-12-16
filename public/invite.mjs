@@ -124,7 +124,11 @@ for (const item of wedding.events) {
   const card = document.createElement('article');
   card.className = 'event-card';
   card.innerHTML = `${icon(item.icon)}<h4></h4><time class="event-time"></time><p></p><button type="button" class="text-link">Event details ${icon('arrow')}</button>`;
-  select('h4', card).textContent = item.title;
+  const cardHeading = select('h4', card);
+  cardHeading.textContent = item.title;
+  if (item.featuredArtist) {
+    cardHeading.append(' ', document.createElement('br'), 'with ', document.createElement('br'), item.featuredArtist);
+  }
   const timeElement = select('time', card);
   timeElement.dateTime = item.start;
   timeElement.textContent = time;
