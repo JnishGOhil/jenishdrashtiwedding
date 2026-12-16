@@ -125,7 +125,7 @@ img { display: block; max-width: 100%; }
 .story { display: grid; grid-template-columns: .9fr 1fr; column-gap: clamp(3rem, 10vw, 9rem); row-gap: 3rem; align-items: center; padding-block: clamp(4.5rem, 9vw, 8.25rem); }
 .story-figure { position: relative; width: min(100%, 440px); justify-self: center; }
 .story-photo-frame { position: relative; z-index: 0; padding: 9px; border: 1px solid #be8a58; border-radius: 49% 49% 2px 2px / 36% 36% 2px 2px; }
-.story-photo-frame img { width: 100%; height: auto; aspect-ratio: .90; object-fit: cover; object-position: 50% 44%; border-radius: inherit; background: #ddba96; }
+.story-photo-frame img { width: 100%; height: auto; aspect-ratio: .90; object-fit: cover; object-position: right center; border-radius: inherit; background: #ddba96; }
 .story-flourish { position: absolute; z-index: 1; width: 70px; height: 70px; display: grid; place-items: center; top: 72%; right: -23px; color: #a76b39; border: 1px solid #c5925d; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px #dec1a1; }
 .story-flourish .icon { width: 37px; height: 31px; }
 .story figcaption { margin-top: .75rem; color: var(--muted); font: italic 500 1.14rem var(--serif); text-align: center; }
