@@ -199,9 +199,12 @@ let photoIndex = 0;
 function showPhoto(index) {
   photoIndex = (index + photoTiles.length) % photoTiles.length;
   const tile = photoTiles[photoIndex];
+  const thumbnail = select('img', tile);
+  const source = new URL(thumbnail.src);
+  source.searchParams.set('w', '1200');
   const image = select('img', photoDialog);
-  image.src = `/.netlify/images?url=/img/${tile.dataset.photo}.jpg&w=800&fm=webp`;
-  image.alt = select('img', tile).alt;
+  image.src = source.href;
+  image.alt = thumbnail.alt;
   select('#photo-caption').textContent = `${photoIndex + 1} / ${photoTiles.length} · ${tile.dataset.caption}`;
 }
 photoTiles.forEach((tile, index) => tile.addEventListener('click', () => {
