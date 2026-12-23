@@ -67,8 +67,16 @@ function playHasthMelap() {
 
   const timing = { duration: 2600, easing: 'cubic-bezier(.38, 0, .24, 1)' };
   melapAnimations = [
-    shivaHand.animate({ transform: ['translate(-16%, 9%) rotate(7deg)', 'none'] }, timing),
-    parvatiHand.animate({ transform: ['translate(16%, -8%) rotate(7deg)', 'none'] }, timing),
+    shivaHand.animate([
+      { transform: 'translate(-16%, 7%) rotate(5deg)' },
+      { transform: 'translate(0, -1.5%)', offset: .72 },
+      { transform: 'none' },
+    ], timing),
+    parvatiHand.animate([
+      { transform: 'translate(15%, -12%) rotate(5deg)' },
+      { transform: 'translate(2%, -4%) rotate(2deg)', offset: .78 },
+      { transform: 'none' },
+    ], timing),
     melapHalo.animate([
       { opacity: .5, transform: 'scale(.96)' },
       { opacity: .5, transform: 'scale(.96)', offset: .64 },
