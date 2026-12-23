@@ -54,32 +54,39 @@ if (tick()) {
   const interval = setInterval(() => { if (!tick()) clearInterval(interval); }, 1000);
 }
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const petals = document.createDocumentFragment();
-  const colors = ['#f4b462', '#d98243', '#b04c37', '#f0cb84'];
-  for (let index = 0; index < 21; index++) {
-    const petal = document.createElement('span');
-    petal.className = 'petal';
-    petal.style.setProperty('--left', `${4 + Math.random() * 92}%`);
-    petal.style.setProperty('--size', `${4 + Math.random() * 6}px`);
-    petal.style.setProperty('--delay', `${Math.random() * -17}s`);
-    petal.style.setProperty('--duration', `${9 + Math.random() * 12}s`);
-    petal.style.setProperty('--drift', `${-85 + Math.random() * 170}px`);
-    petal.style.setProperty('--petal-color', colors[index % colors.length]);
-    petals.append(petal);
-  }
-  const petalLayer = select('.petals');
-  const motionButton = select('.motion-button');
-  petalLayer.append(petals);
-  motionButton.hidden = false;
-  motionButton.addEventListener('click', () => {
-    const paused = petalLayer.toggleAttribute('data-paused');
-    const label = paused ? 'Resume falling petals' : 'Pause falling petals';
-    motionButton.setAttribute('aria-label', label);
-    motionButton.title = label;
-    select('use', motionButton).setAttribute('href', paused ? '#play' : '#pause');
-  });
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const motionButton = select('.motion-button');
+const shivaHand = select('.hasth-hand-shiva');
+const parvatiHand = select('.hasth-hand-parvati');
+const melapHalo = select('.hasth-melap-halo');
+let melapAnimations = [];
+
+function playHasthMelap() {
+  melapAnimations.forEach(animation => animation.cancel());
+  if (motionPreference.matches) return;
+
+  const timing = { duration: 2600, easing: 'cubic-bezier(.38, 0, .24, 1)' };
+  melapAnimations = [
+    shivaHand.animate({ transform: ['translate(-16%, 9%) rotate(7deg)', 'none'] }, timing),
+    parvatiHand.animate({ transform: ['translate(16%, -8%) rotate(7deg)', 'none'] }, timing),
+    melapHalo.animate([
+      { opacity: .5, transform: 'scale(.96)' },
+      { opacity: .5, transform: 'scale(.96)', offset: .64 },
+      { opacity: 1, transform: 'scale(1.06)', offset: .84 },
+      { opacity: 1, transform: 'none' },
+    ], timing),
+  ];
 }
+
+motionPreference.addEventListener('change', event => {
+  if (event.matches) melapAnimations.forEach(animation => animation.cancel());
+});
+motionButton.addEventListener('click', playHasthMelap);
+Promise.allSettled([shivaHand.decode(), parvatiHand.decode()]).then(results => {
+  if (results.some(result => result.status === 'rejected')) return;
+  motionButton.hidden = false;
+  playHasthMelap();
+});
 
 for (const button of selectAll('[data-dialog]')) {
   button.addEventListener('click', () => document.getElementById(button.dataset.dialog).showModal());
